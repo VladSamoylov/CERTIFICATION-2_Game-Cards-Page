@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Ubuntu';
+    src: url('../fonts/Ubuntu-Regular.woff2') format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    font-family: 'Ubuntu', sans-serif;
+    background-color: hsl(211 68.1% 74.9%);
+    margin: 0;
+    padding: 0;
+    color: hsl(210, 13%, 6%);
+}
+
+#playing-cards {
+    height: 100dvh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 5vw;
+}
+
+.card {
+    width: clamp(210px, 12vw, 250px);
+    height: clamp(300px, 30dvh, 300px);
+    border: 1px solid black;
+    background-color: hsl(216, 26%, 96%);
+    border-radius: 10px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 2rem;
+    box-shadow: 2px 2px 5px hsl(0 3.3% 19.2%);
+    transition: transform 1s linear;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: perspective(1000px) rotate3d(0, 1, 0, 20deg);
+}
+
+@keyframes anim {
+    0% {
+        transform: perspective(1000px) rotate3d(0, 1, 0, 0deg);
+    }
+    100% {
+        transform: perspective(1000px) rotate3d(0, 1, 0, 360deg);
+    }
+}
+
+.anim {
+    animation: anim 4s linear infinite;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+            135deg,
+            transparent 20%,
+            rgba(104, 203, 214, 0.6) 35%,
+            rgb(235, 155, 7) 45%,
+            rgba(255, 255, 0, 1) 55%,
+            rgba(8, 207, 214, 0.7) 65%,
+            transparent 100%
+        );
+    background-size: 200% 200%;
+    mix-blend-mode: color-dodge;
+    opacity: 0.8;
+    pointer-events: none;
+    animation: holo-shine 6s ease infinite; 
+}
+
+@keyframes holo-shine {
+    0% { background-position: 0% 0%; }
+    50% { background-position: 100% 100%; }
+    100% { background-position: 0% 0%; }
+}
+
+.red {
+    color: hsl(0 82.6% 50.2%);
+}
+
+.spades::before {
+    content: "♠";
+}
+
+.hearts::before {
+    content: "♥";
+}
+
+.clubs::before {
+    content: "♣";
+}
+
+.diamonds::before {
+    content: "♦";
+}
+
+.left span:nth-of-type(2),
+.right span:nth-of-type(2) {
+    font-size: 1.8rem;
+    display: flex;
+    justify-content: center;
+}
+
+.left {
+    align-self: flex-start;
+    padding-left: 8px;
+}
+
+.right {
+    align-self: flex-end;
+    padding-right: 8px;
+}
+
+.middle {
+    font-size: 4rem;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    justify-content: center;
+    align-items: center;
+}
+
+.middle div {
+    display: flex;
+    column-gap: 50px;
+}
+
+.rotate {
+    display: inline-block;
+    transform: rotate(180deg);
+}
